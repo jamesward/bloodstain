@@ -1,0 +1,63 @@
+namespace bloodstain
+
+/// The pieces with a colour, as `class text`, but operators and punctuation.
+priv fn coloured(code: str, language: str = "blood") -> Vec<str> {
+    let out: Vec<str> = []
+    for t in bloodstain.tokens(code, language) {
+        if t.kind is .Some(k) && k != "punctuation" && k != "operator" { out.push("$k ${t.text.trim()}") }
+    }
+    out
+}
+
+test "Blood's words get their colours" {
+    let code = "pub fn build() -> solid.Solid { solid.block(WIDTH, 6_0.5) } // done"
+    assert coloured(code) == ["keyword pub fn", "function build", "variable solid", "type Solid", "variable solid", "function block", "constant WIDTH", "number 6_0.5", "comment // done"]
+}
+
+test "strings go on over lines, and end where they end" {
+    let code = r#"let a = """
+    // no comment
+    """
+let b = "it's \"so\"" // yes"#
+    assert coloured(code) == ["keyword let", "variable a", "string \"\"\"\n    // no comment\n    \"\"\"", "keyword let", "variable b", r#"string "it's \"so\"""#, "comment // yes"]
+}
+
+test "the pieces put together are the code, whatever it is" {
+    for code in ["", "\n", "\n\n a", "let x = 1\r\n\tlet y = \"open", "/* never closed", "\"\"\"", "ünï¢ødé 🩸 <&>\"'", "}}}} ))) r#\"", "a\n"] {
+        for language in ["blood", "rust", "json", "diff", "no such language"] {
+            let whole = ""
+            for t in bloodstain.tokens(code, language) {
+                assert !t.text.is_empty()
+                whole.push(t.text)
+            }
+            assert whole == code
+        }
+    }
+}
+
+test "code is text in the page, never markup" {
+    let code = "let a = \"</code><script>x()</script>\" & b"
+    let html = bloodstain.html(code).into_str()
+    assert !html.contains("<script") && html.count("</code>") == 1
+    assert whatwg.check_as(html, .Phrasing).is_none()
+    let page = whatwg.parse("<pre>$html</pre>")
+    assert page.text(page.first("pre").get()?) == code
+}
+
+test "other languages, and none" {
+    assert coloured("{\"a\": 1}", "json").len() == 2
+    assert bloodstain.html("let a = 1", "no such language").as_str() == "<code>let a = 1</code>"
+    assert bloodstain.html("").as_str() == "<code></code>"
+}
+
+@derive(whatwg.Template)
+@whatwg.Template(src: "<figure><figcaption>{{name}}</figcaption><pre>{{code}}</pre></figure>")
+priv struct Listing { name: str, code: bloodstain.Code }
+
+test "README: as HTML, in a template, and the pieces" {
+    let html = bloodstain.html("let hook = 22.0").into_str()
+    assert html == "<code><span class=\"keyword\">let </span><span class=\"variable\">hook </span><span class=\"operator\">= </span><span class=\"number\">22.0</span></code>"
+    let page = whatwg.render(Listing { name: "hook.blood", code: bloodstain.code("let hook = 22.0") }).into_str()
+    assert page == "<figure><figcaption>hook.blood</figcaption><pre>$html</pre></figure>"
+    assert bloodstain.tokens("+ added", "diff") == [bloodstain.Token { text: "+ added", kind: .Some("addition") }]
+}

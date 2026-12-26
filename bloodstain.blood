@@ -1,0 +1,85 @@
+/// Source code as HTML with its words in colour. Blood's own `syntax` package reads the code, and
+/// `whatwg` writes the HTML, so whatever the code holds arrives as text.
+namespace bloodstain
+
+/// A piece of the code, and the CSS class of its colour: `keyword`, `string`, `comment`, `number`,
+/// `type`, `function`, `property`, `parameter`, `variable`, `constant`, `operator`, `punctuation`,
+/// and in a diff `addition`, `deletion` and `info`. `None` for what has no colour.
+@derive(whatwg.Inline, std.Eq, std.Show)
+@whatwg.Inline(src: r#"{{#if kind as k}}<span class="{{k}}">{{text}}</span>{{else}}{{text}}{{/if}}"#)
+pub struct bloodstain.Token {
+    pub text: str
+    pub kind: Option<str>
+}
+
+/// The code as a `<code>` element, for a template's hole. Put it in a `<pre>`.
+@derive(whatwg.Inline)
+@whatwg.Inline(src: "<code>{{#each tokens as t}}{{t}}{{/each}}</code>")
+pub struct bloodstain.Code {
+    pub tokens: Vec<bloodstain.Token>
+}
+
+priv fn class_of(tone: syntax.Tone) -> Option<str> {
+    match tone {
+        .Plain | .Space => .None,
+        .Keyword => .Some("keyword"),
+        .StringLit => .Some("string"),
+        .Comment => .Some("comment"),
+        .Number => .Some("number"),
+        .Type => .Some("type"),
+        .Function => .Some("function"),
+        .Property => .Some("property"),
+        .Parameter => .Some("parameter"),
+        .Variable => .Some("variable"),
+        .Constant => .Some("constant"),
+        .Operator => .Some("operator"),
+        .Punctuation => .Some("punctuation"),
+        .Addition => .Some("addition"),
+        .Deletion => .Some("deletion"),
+        .Info => .Some("info"),
+    }
+}
+
+/// The code in pieces, which put together are the code again. `language` is a name that `syntax`
+/// knows, such as `blood`, `rust`, `json` or `diff`; with another there are no colours.
+pub fn bloodstain.tokens(code: str, language: str = "blood") -> Vec<bloodstain.Token> {
+    let out: Vec<bloodstain.Token> = []
+    let text = ""
+    let kind: Option<str> = .None
+    let lexer = syntax.start(language)
+    let spans: Vec<syntax.Span> = []
+    let first = true
+    for line in code.split("\n") {
+        if !first { text.push("\n") }
+        first = false
+        syntax.lex_line(mut lexer, line, mut spans)
+        for s in spans {
+            let next = class_of(s.tone)
+            let piece = line[s.start..s.end]
+            // White space has no colour to show, so it goes with what's before it.
+            if next != kind && !piece.trim().is_empty() {
+                if !text.is_empty() { out.push(bloodstain.Token { text: std.mem.take(mut text), kind }) }
+                kind = next
+            }
+            text.push(piece)
+        }
+    }
+    if !text.is_empty() { out.push(bloodstain.Token { text, kind }) }
+    out
+}
+
+pub fn bloodstain.code(code: str, language: str = "blood") -> bloodstain.Code { bloodstain.Code { tokens: bloodstain.tokens(code, language) } }
+
+/// The code as HTML: a `<code>` element whose `<span>`s have the classes of `Token.kind`.
+pub fn bloodstain.html(code: str, language: str = "blood") -> whatwg.SafeHtml { whatwg.render(bloodstain.code(code, language)) }
+
+/// Colours for `bloodstain.html`, on light and on dark pages: they follow the page's
+/// `color-scheme`.
+pub const bloodstain.CSS: str = """
+    code .comment { color: light-dark(#5a646c, #9aa4ac) }
+    code .keyword { color: light-dark(#7a2fa0, #cf9df0) }
+    code .string, code .addition { color: light-dark(#207a48, #5fce8f) }
+    code .number, code .constant, code .info { color: light-dark(#1a5fa8, #82bdf5) }
+    code .type { color: light-dark(#8a5a00, #e8c07a) }
+    code .function, code .deletion { color: light-dark(#b52a20, #ff9385) }
+    """

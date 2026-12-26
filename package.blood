@@ -1,0 +1,10 @@
+/// Blood source as HTML with its words in colour.
+Package {
+    toolchain: "0.0.23"
+    name: "bloodstain"
+    version: "0.1.0"
+    deps: [
+        Dep { name: "syntax", source: .Blood, caps: [] }
+        Dep { name: "whatwg", source: .Git { url: "https://github.com/jamesward/blood-html", branch: "main" }, caps: [] }
+    ]
+}

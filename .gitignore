@@ -1,0 +1,4 @@
+.blood/
+/bin/
+*.wasm
+.idea/

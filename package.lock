@@ -1,0 +1,21 @@
+Lock {
+  deps: [
+    LockedDep {
+      name: "syntax"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.0.23"
+      commit: "f3fc22cb0beab5bef698feaf274a7d472deb61af"
+      hash: "blake3:766fa31e2f50aed883fbf7fc5e5e79a43b9f765fb22b3e48d018837ac1831ad4"
+      path: "pkg/syntax"
+    }
+    LockedDep {
+      name: "whatwg"
+      url: "https://github.com/jamesward/blood-html"
+      version: "0.1.0"
+      ref: "refs/heads/main"
+      commit: "f4854fdc2ccea465f59b192da355bd1fca52f0cf"
+      hash: "blake3:02ec39c002e36226a8e0ac4d1f3259cbb77a7c466335cced3c88a980e9987b91"
+    }
+  ]
+}
