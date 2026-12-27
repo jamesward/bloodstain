@@ -15,6 +15,10 @@ Follow the `zen-of-projects` Skill (its "Blood Projects" section); this file rec
 blood pkg fetch && blood check && blood lint && blood test
 ```
 
+## Maintenance routine
+
+`.factory/MAINTENANCE.md`, run by a scheduled routine.
+
 ## Rules
 
 - `syntax`, which comes with Blood, reads the code: what it gets wrong is mended there, not here.
