@@ -13,7 +13,7 @@ In `package.blood`:
 ```blood
 deps: [
     Dep { name: "bloodstain", source: .Git { url: "https://github.com/jamesward/bloodstain", branch: "main" }, caps: [] }
-    // For templates and `whatwg.SafeHtml`.
+    // For templates and `html.Html`.
     Dep { name: "whatwg", source: .Git { url: "https://github.com/jamesward/blood-html", branch: "main" }, caps: [] }
 ]
 ```

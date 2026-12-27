@@ -71,7 +71,7 @@ pub fn bloodstain.tokens(code: str, language: str = "blood") -> Vec<bloodstain.T
 pub fn bloodstain.code(code: str, language: str = "blood") -> bloodstain.Code { bloodstain.Code { tokens: bloodstain.tokens(code, language) } }
 
 /// The code as HTML: a `<code>` element whose `<span>`s have the classes of `Token.kind`.
-pub fn bloodstain.html(code: str, language: str = "blood") -> whatwg.SafeHtml { whatwg.render(bloodstain.code(code, language)) }
+pub fn bloodstain.html(code: str, language: str = "blood") -> html.Html { whatwg.render(bloodstain.code(code, language)) }
 
 /// Colours for `bloodstain.html`, on light and on dark pages: they follow the page's
 /// `color-scheme`.
