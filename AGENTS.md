@@ -26,3 +26,13 @@ blood pkg fetch && blood check && blood lint && blood test
 - `tokens` put together are the code, byte for byte, whatever it is.
 - No capabilities: `caps: []` for both dependencies.
 - The README's examples have their test in `bloodstain_tests.blood`.
+
+## Hostile input
+
+The `code` given to `tokens`, `code` and `html` is untrusted. Keep:
+
+- HTML only through `whatwg` templates (the first rules above). A `Token.kind` is one of the fixed names in `class_of`, never text from the code.
+- Time and memory linear in the length of the code: no rescanning of what's already read.
+- There's no size cap here. The HTML can be about 33 times the size of the code, so a server that colours what strangers send caps its size first.
+
+Last review (2026-12): a fuzz run for traps and `tokens` byte for byte, timing of repeated openers and nesting up to 640 kB, and markup in the code. Nothing to fix.
