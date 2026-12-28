@@ -27,6 +27,10 @@ blood pkg fetch && blood check && blood lint && blood test
 - No capabilities: `caps: []` for both dependencies.
 - The README's examples have their test in `bloodstain_tests.blood`.
 
+## Exceptions
+
+- All of `bloodstain` stays (checked against Blood 0.0.26's `std.sig` and `pkg.sig`): `syntax` gives only `Tone` spans and `html` has no code colouring, so nothing in Blood turns `syntax` spans into HTML or CSS classes.
+
 ## Hostile input
 
 The `code` given to `tokens`, `code` and `html` is untrusted. Keep:
