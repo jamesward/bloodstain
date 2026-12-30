@@ -29,7 +29,7 @@ blood pkg fetch && blood check && blood lint && blood test
 
 ## Exceptions
 
-- All of `bloodstain` stays (checked against Blood 0.0.27's `std.sig` and `pkg.sig`): `syntax` gives only `Tone` spans, and neither `html` nor `md` (whose code blocks come out uncoloured) colours code, so nothing in Blood turns `syntax` spans into HTML or CSS classes.
+- All of `bloodstain` stays (checked against Blood 0.0.28's `std.sig` and `pkg.sig`): `syntax` gives only `Tone` spans, and neither `html` nor `md` (whose code blocks come out uncoloured) colours code, so nothing in Blood turns `syntax` spans into HTML or CSS classes.
 - `bloodstain.CSS` stays a `str`, not an `html.Css`: `html.Css` only wraps stylesheet text, and a `str` also goes into a CSS file; a page that writes it with `html.Buffer.style` wraps it with `html.Css.raw_trusted`.
 
 ## Hostile input

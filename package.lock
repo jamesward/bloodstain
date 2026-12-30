@@ -4,8 +4,8 @@ Lock {
       name: "html"
       url: "https://github.com/anomalyco/blood.git"
       version: "0.1.0"
-      ref: "refs/tags/v0.0.27"
-      commit: "635fdfc3b31d20361847ba01d5da6d3fd8193937"
+      ref: "refs/tags/v0.0.28"
+      commit: "c3b7430d145ebedb7248e0b92a86780d14c8c211"
       hash: "blake3:7b44134901587554e30a2448af4589fe8e8bf7d1c7ee732c5e4f19dc48d4404c"
       path: "pkg/html"
     }
@@ -13,8 +13,8 @@ Lock {
       name: "syntax"
       url: "https://github.com/anomalyco/blood.git"
       version: "0.1.0"
-      ref: "refs/tags/v0.0.27"
-      commit: "635fdfc3b31d20361847ba01d5da6d3fd8193937"
+      ref: "refs/tags/v0.0.28"
+      commit: "c3b7430d145ebedb7248e0b92a86780d14c8c211"
       hash: "blake3:cd4e2118b19a6542432dbf492013bc92334e8b6ac1a4ec74a1a1d7d20f935891"
       path: "pkg/syntax"
     }
@@ -23,8 +23,8 @@ Lock {
       url: "https://github.com/jamesward/blood-html"
       version: "0.1.0"
       ref: "refs/heads/main"
-      commit: "526c617f3f3b7457725baefdf986dc995c9e0d12"
-      hash: "blake3:5aa08d2cf700ecff04425ae2e84ccba7e0bebf85cfa4e35c5681dd0ecf09264a"
+      commit: "280fd2e9788aeeef56dbf85420ef4b6f0c7ebb16"
+      hash: "blake3:079390d9906c22fd9072d51ad2daeb9792e012209ab45ea7ad34e45d8dd17859"
       deps: ["html"]
     }
   ]
