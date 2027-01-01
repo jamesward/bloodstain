@@ -1,0 +1,140 @@
+:root {
+  --night: #0d0304;
+  --vein: #1a0607;
+  --clot: #2a0a0c;
+  --blood: #8a0303;
+  --fresh: #c1121f;
+  --glow: #ff4d5e;
+  --plasma: #f3d9c4;
+  --ash: #b39a92;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% -10%, #3a0709 0, var(--night) 60%) fixed, var(--night);
+  color: var(--plasma);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--glow); }
+a:hover { color: #fff; }
+code { font-family: var(--mono); font-size: 0.92em; color: #ffb3a7; }
+pre code { font-size: inherit; color: inherit; }
+
+header { position: relative; background: linear-gradient(#6e0204, var(--blood)); }
+.masthead { display: flex; gap: 1.2rem; align-items: center; max-width: 1100px; margin: 0 auto; padding: 1.6rem 1.5rem 1.2rem; }
+.drop { width: 3rem; flex: none; filter: drop-shadow(0 4px 6px #0008); }
+.drop path { fill: #2b0002; }
+.drop .shine { fill: none; stroke: #ff6b6b; stroke-width: 2; stroke-linecap: round; opacity: 0.7; }
+h1 {
+  margin: 0;
+  font: 700 clamp(2rem, 5vw, 3.2rem)/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 0 #3b0003, 0 0 24px #ff1a2c66;
+}
+.tagline { margin: 0.4rem 0 0; max-width: 46rem; color: #ffe3dc; }
+.tagline a { color: #fff; }
+.drips { position: absolute; top: calc(100% - 1px); left: 0; display: block; width: 100%; height: 60px; z-index: 1; pointer-events: none; }
+.drips path { fill: var(--blood); }
+
+main { max-width: 1100px; margin: 0 auto; padding: 4.5rem 1.5rem 1rem; }
+h2 { margin: 0 0 0.6rem; font: 700 1.3rem Georgia, serif; color: #ffd0c8; }
+h2 small { font: 0.85rem system-ui, sans-serif; color: var(--ash); margin-left: 0.5rem; }
+
+/* The editor: a glass slide, with a label strip like a real one's. */
+.slide {
+  background: var(--vein);
+  border: 1px solid #4a1013;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px #0009, inset 0 1px 0 #ffffff0a;
+  padding-bottom: 0.2rem;
+}
+.bar { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; padding: 0.7rem 0.9rem; border-bottom: 1px solid #3a0c0e; }
+.bar label { display: flex; gap: 0.5rem; align-items: center; color: var(--ash); font-size: 0.9rem; }
+select {
+  font: inherit; font-size: 0.92rem; color: var(--plasma);
+  background: var(--clot); border: 1px solid #5a1418; border-radius: 6px; padding: 0.35rem 0.6rem;
+}
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
+.glass {
+  position: relative; margin: 0.9rem; height: 26rem;
+  border: 1px solid #3a0c0e; border-left: 2.4rem solid #e9dccf; border-radius: 4px;
+  background: var(--night);
+  box-shadow: inset 0 0 40px #8a030322;
+  transition: background 0.3s;
+}
+.glass::before {
+  content: "STAINED"; position: absolute; left: -2.4rem; top: 0; bottom: 0; width: 2.4rem;
+  writing-mode: vertical-rl; transform: rotate(180deg); text-align: center;
+  font: 700 0.7rem/2.4rem var(--mono); letter-spacing: 0.35em; color: var(--blood);
+}
+.glass pre, .glass textarea {
+  position: absolute; inset: 0; margin: 0; padding: 0.8rem 1rem;
+  font: 14px/1.5 var(--mono); tab-size: 4; white-space: pre; overflow: auto;
+  border: 0; background: transparent;
+}
+.glass pre { color: var(--plasma); pointer-events: none; }
+.glass textarea { color: transparent; caret-color: var(--glow); resize: none; outline: none; }
+.glass textarea::selection { background: #ff4d5e55; color: transparent; }
+.slide .label { margin: 0 0.9rem 0.7rem; color: var(--ash); font-size: 0.85rem; }
+
+/* The stains: each colours bloodstain's classes. bloodstain.CSS itself is in the page's <style id="bloodstain-css">. */
+.stain-blood .keyword { color: #ff5c6c; }
+.stain-blood .string { color: #f6b47a; }
+.stain-blood .number, .stain-blood .constant { color: #e9a0ff; }
+.stain-blood .type { color: #ff9fb0; }
+.stain-blood .function { color: #ffd6a0; }
+.stain-blood .property, .stain-blood .parameter { color: #ffc9b9; }
+.stain-blood .comment { color: #a58580; font-style: italic; }
+.stain-blood .operator, .stain-blood .punctuation { color: #c99a92; }
+.stain-blood .addition { color: #ff4d5e; }
+.stain-blood .deletion { color: #b07aa8; }
+.stain-blood .info { color: #e9a0ff; }
+
+/* Haematoxylin stains nuclei blue-purple, eosin stains the rest pink. */
+.stain-he .glass { background: #fbf0f3; box-shadow: inset 0 0 50px #e0a4b844; }
+.stain-he .glass pre { color: #3a2a3a; }
+.stain-he .glass textarea { caret-color: #4b2a8c; }
+.stain-he .glass textarea::selection { background: #b48ad855; }
+.stain-he .keyword { color: #3f2a95; }
+.stain-he .type { color: #5b3aa8; }
+.stain-he .function { color: #7a1f8a; }
+.stain-he .string, .stain-he .addition { color: #b0124f; }
+.stain-he .number, .stain-he .constant, .stain-he .info { color: #c2305e; }
+.stain-he .property, .stain-he .parameter { color: #8a3a6a; }
+.stain-he .comment { color: #8a7480; font-style: italic; }
+.stain-he .operator, .stain-he .punctuation { color: #6a5a68; }
+.stain-he .deletion { color: #2a5a9a; }
+
+.stain-css.light .glass { color-scheme: light; background: #fff; }
+.stain-css.light .glass pre { color: #222; }
+.stain-css.light .glass textarea { caret-color: #222; }
+
+.markup { margin-top: 2rem; }
+.markup pre {
+  margin: 0; max-height: 16rem; overflow: auto; padding: 0.8rem 1rem;
+  background: var(--night); border: 1px solid #3a0c0e; border-left: 3px solid var(--blood); border-radius: 6px;
+  font: 13px/1.5 var(--mono); color: var(--ash); white-space: pre-wrap; word-break: break-all;
+}
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 2.4rem; }
+.fact { background: linear-gradient(180deg, #210709, #140405); border: 1px solid #3a0c0e; border-top: 3px solid var(--blood); border-radius: 8px; padding: 1rem 1.1rem; }
+.fact h2 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+.fact p { margin: 0; color: var(--ash); font-size: 0.95rem; }
+.fact b { color: var(--glow); }
+.swatches code { color: var(--plasma); }
+
+.use { margin-top: 2.4rem; }
+.use p { color: var(--ash); margin: 0.6rem 0; }
+.use pre {
+  margin: 0; padding: 0.8rem 1rem; overflow: auto;
+  background: var(--night); border: 1px solid #3a0c0e; border-radius: 6px;
+  font: 14px/1.5 var(--mono); color: var(--plasma);
+}
+
+footer { text-align: center; padding: 2rem 1rem 2.5rem; color: var(--ash); font-size: 0.9rem; }

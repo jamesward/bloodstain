@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bloodstain: Blood source as HTML with its words in colour</title>
+<meta name="description" content="bloodstain colours Blood source, and Rust, Python, SQL, JSON and more, as HTML. Blood's own syntax package reads the code and whatwg templates write the HTML. Try it here, in a WebAssembly module that imports nothing.">
+<link rel="canonical" href="https://jamesward.github.io/bloodstain/">
+<meta property="og:title" content="bloodstain">
+<meta property="og:description" content="Blood source as HTML with its words in colour.">
+<meta name="theme-color" content="#140405">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style id="bloodstain-css"></style>
+</head>
+<body>
+<header>
+  <div class="masthead">
+    <svg class="drop" viewBox="0 0 32 44" aria-hidden="true"><path d="M16 1C16 1 2 19 2 29a14 14 0 0 0 28 0C30 19 16 1 16 1Z"/><path class="shine" d="M9 29a7 7 0 0 0 5 7" /></svg>
+    <div>
+      <h1>bloodstain</h1>
+      <p class="tagline"><a href="https://github.com/anomalyco/blood">Blood</a> source as HTML with its words in colour. A stain is what makes cells visible under a microscope.</p>
+    </div>
+  </div>
+  <svg class="drips" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1200V12H1151C1145 12 1145 16 1145 25A7.2 7.2 0 0 1 1131 25C1131 16 1131 12 1125 12H1064C1058 12 1058 16 1058 19A8.9 8.9 0 0 1 1040 19C1040 16 1040 12 1034 12H992C986 12 986 16 986 30A8.2 8.2 0 0 1 970 30C970 16 970 12 964 12H906C900 12 900 16 900 21A7.1 7.1 0 0 1 886 21C886 16 886 12 880 12H848C842 12 842 16 842 43A10.9 10.9 0 0 1 820 43C820 16 820 12 814 12H770C764 12 764 16 764 28A10.4 10.4 0 0 1 743 28C743 16 743 12 737 12H683C677 12 677 16 677 27A5.2 5.2 0 0 1 666 27C666 16 666 12 660 12H638C632 12 632 16 632 45A9.4 9.4 0 0 1 614 45C614 16 614 12 608 12H551C545 12 545 16 545 44A9.6 9.6 0 0 1 526 44C526 16 526 12 520 12H444C438 12 438 16 438 37A9.2 9.2 0 0 1 419 37C419 16 419 12 413 12H357C351 12 351 16 351 52A5.6 5.6 0 0 1 340 52C340 16 340 12 334 12H298C292 12 292 16 292 40A6.3 6.3 0 0 1 279 40C279 16 279 12 273 12H218C212 12 212 16 212 49A8.6 8.6 0 0 1 195 49C195 16 195 12 189 12H160C154 12 154 16 154 21A11.0 11.0 0 0 1 132 21C132 16 132 12 126 12H81C75 12 75 16 75 37A8.9 8.9 0 0 1 57 37C57 16 57 12 51 12H0Z"/>
+  </svg>
+</header>
+
+<main>
+  <section class="slide stain-blood" id="slide" aria-label="Try it">
+    <div class="bar">
+      <label>Specimen
+        <select id="example">
+          <option value="examples/donor.blood" data-language="blood">donor.blood</option>
+          <option value="examples/pulse.rs" data-language="rust">pulse.rs</option>
+          <option value="examples/cells.py" data-language="python">cells.py</option>
+          <option value="examples/bank.sql" data-language="sql">bank.sql</option>
+          <option value="examples/donation.json" data-language="json">donation.json</option>
+          <option value="examples/transfusion.diff" data-language="diff">transfusion.diff</option>
+        </select>
+      </label>
+      <label>Language
+        <select id="language">
+          <option>blood</option><option>rust</option><option>swift</option><option>kotlin</option>
+          <option>typescript</option><option>python</option><option>shell</option><option>json</option>
+          <option>c</option><option>sql</option><option>yaml</option><option>toml</option><option>diff</option>
+        </select>
+      </label>
+      <label>Stain
+        <select id="stain">
+          <option value="stain-blood">Blood</option>
+          <option value="stain-he">Haematoxylin and eosin</option>
+          <option value="stain-css dark">bloodstain.CSS, dark</option>
+          <option value="stain-css light">bloodstain.CSS, light</option>
+        </select>
+      </label>
+    </div>
+    <div class="glass">
+      <pre id="paint" aria-hidden="true"></pre>
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code to stain"></textarea>
+    </div>
+    <p class="label" id="status" role="status">Drawing the module…</p>
+  </section>
+
+  <section class="markup" aria-label="The HTML">
+    <h2>The HTML <small id="size"></small></h2>
+    <pre id="markup"></pre>
+  </section>
+
+  <section class="facts" aria-label="About bloodstain">
+    <div class="fact">
+      <h2>Blood reads it</h2>
+      <p>Blood's own <code>syntax</code> package finds the words. bloodstain gives each a class: <span class="swatches stain-blood"><code><span class="keyword">keyword</span> <span class="string">string</span> <span class="comment">comment</span> <span class="number">number</span> <span class="type">type</span> <span class="function">function</span> <span class="property">property</span> <span class="parameter">parameter</span> <span class="variable">variable</span> <span class="constant">constant</span> <span class="operator">operator</span> <span class="punctuation">punctuation</span> <span class="addition">addition</span> <span class="deletion">deletion</span> <span class="info">info</span></code></span>.</p>
+    </div>
+    <div class="fact">
+      <h2>Code stays text</h2>
+      <p>The HTML is written with <a href="https://github.com/jamesward/blood-html">whatwg</a> templates only, so a <code>&lt;/code&gt;&lt;script&gt;</code> in the code arrives in the page as text. Try it.</p>
+    </div>
+    <div class="fact">
+      <h2>Nothing to import</h2>
+      <p>This page runs bloodstain in a WebAssembly module that asks its host for nothing. Its imports, counted in your browser just now: <b id="imports">…</b>.</p>
+    </div>
+  </section>
+
+  <section class="use stain-blood" aria-label="Use it">
+    <h2>Use it</h2>
+    <p>In <code>package.blood</code>:</p>
+    <pre data-language="blood">deps: [
+    Dep { name: "bloodstain", source: .Git { url: "https://github.com/jamesward/bloodstain", branch: "main" }, caps: [] }
+    // For templates and `html.Html`.
+    Dep { name: "whatwg", source: .Git { url: "https://github.com/jamesward/blood-html", branch: "main" }, caps: [] }
+]</pre>
+    <p>Then <code>blood pkg lock</code>, and:</p>
+    <pre data-language="blood">@derive(whatwg.Template)
+@whatwg.Template(src: "&lt;figure&gt;&lt;figcaption&gt;{{name}}&lt;/figcaption&gt;&lt;pre&gt;{{code}}&lt;/pre&gt;&lt;/figure&gt;")
+struct Listing { name: str, code: bloodstain.Code }
+
+let page = whatwg.render(Listing { name: "hook.blood", code: bloodstain.code("let hook = 22.0") })</pre>
+  </section>
+</main>
+
+<footer>
+  <a href="https://github.com/jamesward/bloodstain">Source on GitHub</a> · <a href="https://github.com/jamesward/bloodstain#colours">Colours</a> · Apache 2.0
+</footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

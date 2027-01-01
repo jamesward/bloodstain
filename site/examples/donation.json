@@ -1,0 +1,9 @@
+{
+  "donor": "Zoë",
+  "type": "O-",
+  "volume_ml": 470,
+  "haemoglobin_g_dl": 14.2,
+  "deferred": false,
+  "next_eligible": "2027-03-01",
+  "tests": ["HIV", "HBV", "HCV", "syphilis"]
+}

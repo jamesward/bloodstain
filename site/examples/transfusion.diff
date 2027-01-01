@@ -1,0 +1,10 @@
+diff --git a/donor.blood b/donor.blood
+--- a/donor.blood
++++ b/donor.blood
+@@ -14,6 +14,6 @@
+     let antigens = match (from.group, to.group) {
+         (.O, _) | (_, .AB) => true,
+-        (.A, .B) | (.B, .A) => true,
++        (.A, .A) | (.B, .B) => true,
+         _ => false,
+     }

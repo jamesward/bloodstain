@@ -6,6 +6,9 @@ Blood source as HTML with its words in colour. A stain is what makes cells visib
 [blood-html](https://github.com/jamesward/blood-html) writes the HTML, so whatever the code holds arrives in the page as
 text. There's no JavaScript, no I/O and no capability to grant.
 
+Try it on the [demo page](https://jamesward.github.io/bloodstain/), where it runs as a WebAssembly module that imports
+nothing.
+
 ## Install
 
 In `package.blood`:
