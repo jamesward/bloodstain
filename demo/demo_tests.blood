@@ -1,0 +1,31 @@
+namespace demo
+
+// The exports can be called only in a test's body, so each test reads as the page does, a few
+// bytes at a time.
+
+test "the page gets bloodstain's HTML" {
+    let code = "let drop = \"🩸 </code>\""
+    let handle = demo_html(std.bytes.of_str(code), std.bytes.of_str("blood"))
+    let out = std.bytes.Bytes.new()
+    let buf: Vec<u8> = Vec.filled(5, 0u8)
+    loop {
+        let n = demo_read(handle, out.len(), mut buf)
+        if n == 0 { break }
+        out.push_bytes(buf[0..n.to_u64()])
+    }
+    demo_drop(handle)
+    assert out.to_str()? == bloodstain.html(code).into_str()
+    assert demo_read(handle, 0, mut buf) == 0
+}
+
+test "in the language it's given, and with bloodstain's CSS" {
+    let json = demo_html(std.bytes.of_str("{\"a\": 1}"), std.bytes.of_str("json"))
+    let buf: Vec<u8> = Vec.filled(4096, 0u8)
+    let n = demo_read(json, 0, mut buf)
+    assert std.bytes.to_str(buf[0..n.to_u64()])? == bloodstain.html("{\"a\": 1}", "json").into_str()
+    demo_drop(json)
+    let css = demo_css()
+    let m = demo_read(css, 0, mut buf)
+    assert std.bytes.to_str(buf[0..m.to_u64()])? == bloodstain.CSS
+    demo_drop(css)
+}

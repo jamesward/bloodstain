@@ -1,0 +1,30 @@
+/// Who can give blood to whom, by ABO group and Rh factor.
+namespace donor
+
+@derive(Copy, std.Eq, std.Show)
+pub enum donor.Group { O, A, B, AB }
+
+@derive(Copy, std.Eq, std.Show)
+pub struct donor.Type {
+    pub group: donor.Group
+    pub positive: bool
+}
+
+/// A red cell transfusion is safe when the donor's cells carry no antigen the patient lacks.
+pub fn donor.can_give(from: donor.Type, to: donor.Type) -> bool {
+    let antigens = match (from.group, to.group) {
+        (.O, _) | (_, .AB) => true,
+        (.A, .A) | (.B, .B) => true,
+        _ => false,
+    }
+    antigens && (!from.positive || to.positive)
+}
+
+pub const donor.UNIVERSAL: donor.Type = donor.Type { group: .O, positive: false }
+
+test "O negative gives to everyone" {
+    for group in [donor.Group.O, .A, .B, .AB] {
+        assert donor.can_give(donor.UNIVERSAL, donor.Type { group, positive: true })
+    }
+    assert !donor.can_give(donor.Type { group: .AB, positive: true }, donor.UNIVERSAL) // 🩸 only to AB+
+}

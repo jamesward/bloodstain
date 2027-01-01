@@ -1,0 +1,10 @@
+/// bloodstain for the demo page, as a WebAssembly module that imports nothing. `site.sh` builds it.
+Package {
+    name: "demo"
+    version: "0.1.0"
+    caps: []
+    ffi: Ffi { symbols: ["demo_*"] }
+    deps: [
+        Dep { name: "bloodstain", caps: [] }
+    ]
+}

@@ -1,0 +1,30 @@
+/// The exports of demo.wasm, which site/app.mjs calls. Each gives a handle to text, kept until
+/// `demo_drop`: read it with `demo_read`.
+namespace demo
+
+/// `bloodstain.html` of the code, in the language that `syntax` knows by that name.
+@export("demo_html")
+pub fn demo_html(code: [u8], language: [u8]) -> u64 {
+    kept(bloodstain.html(std.text.from_utf8_lossy(code), std.text.from_utf8_lossy(language)).into_str())
+}
+
+/// `bloodstain.CSS`.
+@export("demo_css")
+pub fn demo_css() -> u64 { kept(bloodstain.CSS) }
+
+/// Copies the text from `at` into `out`, and says how many bytes. 0 at the end.
+@export("demo_read")
+pub fn demo_read(handle: u64, at: u64, mut out: [u8]) -> u32 {
+    let .Some(from) = std.hot.try_box_take<Vec<u8>>(handle) else { return 0 }
+    defer { std.hot.box_put<Vec<u8>>(handle, move from) }
+    if at >= from.len() { return 0 }
+    std.slice.copy_bytes(mut out, from[at..from.len()]).to_u32()
+}
+
+@export("demo_drop")
+pub fn demo_drop(handle: u64) {
+    let _ = std.hot.try_box_take<Vec<u8>>(handle)
+}
+
+/// The text as bytes, so that each read copies only what it reads.
+priv fn kept(text: str) -> u64 { std.hot.box_new<Vec<u8>>(std.bytes.of_str(text)) }
