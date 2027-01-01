@@ -2,8 +2,6 @@
 Package {
     name: "bloodstain"
     version: "0.1.0"
-    // The demo page (its examples aren't bloodstain's) and what `site.sh` builds from it.
-    unloaded: ["site", "work"]
     deps: [
         Dep { name: "html", source: .Blood, caps: [] }
         Dep { name: "syntax", source: .Blood, caps: [] }
